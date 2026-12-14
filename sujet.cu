@@ -31,8 +31,20 @@ double now_ms(void) {
  * __host__ __device__ = la meme fonction compilee pour CPU et GPU.
  */
 __host__ __device__ int calcul_point(float x, float y) {
-    (void)x; (void)y;
-    return -1; /* remplacer par le calcul de votre sujet */
+    float a = x;          
+    float b = y;
+    float cr = -0.5f;     
+    float ci = 0.5f;
+    int k = 0;            
+
+    while (a*a + b*b <= 4.0f && k < KMAX) {
+        float na = a*a - b*b + cr;              // nouveau a
+        float nb = 2.0f * fabsf(a) * fabsf(b) + ci;  // nouveau b
+        a = na;
+        b = nb;
+        k++;
+    }
+    return k; /* remplacer par le calcul de votre sujet */
 }
 
 /* Position du pixel dans le domaine : fournie, commune aux deux versions. */
@@ -44,14 +56,27 @@ __host__ __device__ float coord(int i, int n) {
  * stockage dans image[j*nx+i].
  */
 void calcul_cpu(int *image, int nx, int ny) {
-    (void)image; (void)nx; (void)ny;
+    for (int j = 0; j < ny; j++) {          
+        for (int i = 0; i < nx; i++) {      
+            float x = coord(i, nx);
+            float y = coord(j, ny);
+            image[j*nx + i] = calcul_point(x, y);
+        }
+    }
 }
 
 /* TODO 3: indices globaux, test des bornes,
  * coordonnees, calcul et rangement du resultat.
  */
 __global__ void calcul_gpu(int *image, int nx, int ny) {
-    (void)image; (void)nx; (void)ny;
+    int i = blockIdx.x * blockDim.x + threadIdx.x;   // column of this thread
+    int j = blockIdx.y * blockDim.y + threadIdx.y;   // row of this thread
+
+    if (i >= nx || j >= ny) return;                  // thread outside the image
+
+    float x = coord(i, nx);
+    float y = coord(j, ny);
+    image[j*nx + i] = calcul_point(x, y);
 }
 
 /* Chaque test porte sur la fonction ponctuelle, pas sur l'image. */
@@ -130,8 +155,8 @@ int main(int argc, char **argv) {
     dim3 threads, blocs;
     threads.x = tx; threads.y = ty; threads.z = 1;
     /* TODO 4: calculer les nombres de blocs en x et en y. */
-    blocs.x = 1;
-    blocs.y = 1;
+    blocs.x = (nx + tx - 1) / tx;
+    blocs.y = (ny + ty - 1) / ty;
     blocs.z = 1;
 
     cudaEvent_t debut, fin;
