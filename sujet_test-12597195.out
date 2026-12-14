@@ -1,0 +1,21 @@
+slurmstepd: info: Setting TMPDIR to /scratch/12597195. Previous errors about TMPDIR can be discarded
+nx=512 ny=512 tx=8 ty=8
+CPU_ms=1.503906 kernel_ms=0.013312 total_ms=0.221924
+invalides=0 differences=0/262144 erreur_moy=0.000000
+H2D=0 D2H=1048576 allocation_GPU=1048576 octets
+I_total=336730 N_max=0 I_moy=1.284523
+nx=512 ny=512 tx=16 ty=16
+CPU_ms=1.477051 kernel_ms=0.012288 total_ms=0.229004
+invalides=0 differences=0/262144 erreur_moy=0.000000
+H2D=0 D2H=1048576 allocation_GPU=1048576 octets
+I_total=336730 N_max=0 I_moy=1.284523
+nx=1024 ny=1024 tx=8 ty=8
+CPU_ms=5.781982 kernel_ms=0.026624 total_ms=0.606934
+invalides=0 differences=0/1048576 erreur_moy=0.000000
+H2D=0 D2H=4194304 allocation_GPU=4194304 octets
+I_total=1346994 N_max=0 I_moy=1.284594
+nx=1024 ny=1024 tx=16 ty=16
+CPU_ms=5.800049 kernel_ms=0.015360 total_ms=0.597900
+invalides=0 differences=0/1048576 erreur_moy=0.000000
+H2D=0 D2H=4194304 allocation_GPU=4194304 octets
+I_total=1346994 N_max=0 I_moy=1.284594

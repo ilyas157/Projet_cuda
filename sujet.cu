@@ -44,7 +44,7 @@ __host__ __device__ int calcul_point(float x, float y) {
         b = nb;
         k++;
     }
-    return k; /* remplacer par le calcul de votre sujet */
+    return k;
 }
 
 /* Position du pixel dans le domaine : fournie, commune aux deux versions. */
