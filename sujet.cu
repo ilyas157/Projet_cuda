@@ -115,9 +115,17 @@ int write_pgm(const char *nom, const int *image, int nx, int ny) {
  * Fonction CPU, hors chronometrages.
  */
 void afficher_indicateurs(const int *image, size_t n) {
-    (void)image;
-    (void)n;
-    printf("Indicateurs a completer (TODO 5).\n");
+     long long I_total = 0;   // sum of all k
+    size_t N_max = 0;        // number of pixels with k == KMAX
+
+    for (size_t p = 0; p < n; p++) {
+        I_total += image[p];
+        if (image[p] == KMAX) N_max++;
+    }
+
+    double I_moy = (double)I_total / (double)n;   // mean, in floating point
+
+    printf("I_total=%lld N_max=%zu I_moy=%.6f\n", I_total, N_max, I_moy);
 }
 
 int main(int argc, char **argv) {
